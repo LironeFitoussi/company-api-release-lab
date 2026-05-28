@@ -351,6 +351,13 @@ Pick one. Document your choice in your submission.
 3. Add this to your `docker-release` job: `permissions: { packages: write, contents: read }`.
 4. Log in with `docker/login-action@v3` using `registry: ghcr.io`, `username: ${{ github.actor }}`, `password: ${{ secrets.GITHUB_TOKEN }}`.
 5. Image name in your workflow: `ghcr.io/<your-username>/company-api`.
+6. **OCI image names must be lowercase.** If your GitHub username has any uppercase letters (e.g. `LironeFitoussi`), `${{ github.repository_owner }}` will preserve the case and the push will fail with `repository name must be lowercase`. Lowercase it explicitly inside a step before using it in tags:
+
+   ```bash
+   echo "image=ghcr.io/$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')/company-api" >> "$GITHUB_OUTPUT"
+   ```
+
+   Then reference `${{ steps.<id>.outputs.image }}` in your `tags:` block. (Docker Hub usernames are already lowercase, so this only bites GHCR users.)
 
 ### Secrets vs. metadata — a real lesson
 
