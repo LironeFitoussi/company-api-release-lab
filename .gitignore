@@ -12,11 +12,5 @@ Thumbs.db
 .idea
 *.tsbuildinfo
 
-INSTRUCTOR/
-
-# Lab solution — students must produce these themselves.
-# Local copies stay on disk so the instructor can re-run the lab end-to-end,
-# but they are not part of the student-facing repo.
-/Dockerfile
-/.dockerignore
-/.github/workflows/release.yml
+# Instructor's solution — never reaches students.
+SOLUTION/
