@@ -19,6 +19,30 @@ Expected time: **6–10 hours**.
 
 ---
 
+## Prerequisites
+
+Before you start, confirm you have these installed and configured:
+
+- **Docker** (`docker --version`) — for building and testing the image locally. Docker Desktop on Windows/macOS, or the engine on Linux.
+- **Node.js 20** (`node --version`) — for running `npm test` and `npm run build` locally.
+- **Git** (`git --version`).
+- **GitHub account** with permission to create a repo.
+- **GitHub CLI** (`gh --version`) is highly recommended — the lab uses it for repo creation, scope grants, and watching workflow runs.
+
+### One non-obvious gh-CLI prerequisite
+
+If you use `gh` to push, your token must have the `workflow` scope — otherwise GitHub will reject any push that adds or modifies files under `.github/workflows/` with the error *"refusing to allow an OAuth App to create or update workflow ... without `workflow` scope."*
+
+Grant the extra scopes once, up front:
+
+```bash
+gh auth refresh -s workflow,write:packages
+```
+
+The `write:packages` scope is needed if you later want to push to GHCR from your local machine (the in-CI push uses `GITHUB_TOKEN` and doesn't need this). Granting both now avoids a second round-trip.
+
+---
+
 ## What you do NOT change
 
 - Anything under [src/](src/) (the application).
